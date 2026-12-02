@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 type Kind = "christmas" | "newyear";
 
@@ -73,7 +74,7 @@ export default function Home() {
         <p>반짝이는 크리스마스부터 희망찬 새해까지,<br />소중한 사람에게 작은 안부를 건네보세요.</p>
         <div className="stars" aria-hidden="true">✦ ✧ ✦</div>
       </section>
-      <div className="scene" aria-hidden="true"><div className="moon" /><div className="hill back" /><div className="tree one" /><div className="tree two" /><div className="tree three" /><div className="hill front" /><div className="hill" /></div>
+      <div className="scene"><Image className="scene-image" src="/winter-tree-sunrise.webp" alt="장식된 크리스마스 트리 옆으로 따뜻한 해가 떠오르는 겨울 풍경" width={1774} height={887} priority sizes="(max-width: 900px) 100vw, 900px" /></div>
       <section className="card" aria-label="인사 카드">
         <div className="tabs" role="tablist" aria-label="인사 종류">
           {(["christmas", "newyear"] as const).map((tab) => <button key={tab} className={`tab ${kind === tab ? "active" : ""}`} role="tab" aria-selected={kind === tab} aria-controls="greeting" id={`${tab}-tab`} tabIndex={kind === tab ? 0 : -1} onClick={() => choose(tab)} onKeyDown={(event) => {
